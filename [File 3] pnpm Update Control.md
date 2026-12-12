@@ -24,7 +24,15 @@ allowBuilds:
 minimumReleaseAge: 0
 ```
 
-Add the key if missing; change it to `0` if set to a non-zero value.
+If `pnpm-workspace.yaml` does not exist at `<dir>` (a project that has never been a workspace root has none), create it with exactly this content rather than relying on `pnpm` to generate one:
+
+```yaml
+allowBuilds:
+  esbuild: true
+minimumReleaseAge: 0
+```
+
+Add the key if missing; change it to `0` if set to a non-zero value. pnpm reads workspace settings from this file only when it sits in the folder you run the command from, which is why the update has to be scoped per project.
 
 ## Notes
 

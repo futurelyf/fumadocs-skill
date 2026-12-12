@@ -49,6 +49,10 @@ When prompted, select all layout presets you want to support:
 
 This command creates a `<dir>/src/layouts/` directory with customizable layout components for each preset that you can modify independently of the fumadocs-ui package.
 
+**Note:** If `<dir>/src/layouts/` already exists — for example because the `Home.md` guide already ran `customize` — do not run it again. The command overwrites the ejected files, discarding any local edits. Check the folder first and only run this step when it is absent.
+
+**Note:** The custom layouts are ejected copies, not package re-exports. Future `fumadocs-ui` upgrades will not update them; re-running `customize` is how you pick up layout changes, at the cost of your edits.
+
 ### Step 2: Create Layout Configuration File
 
 Create a centralized configuration file for managing which layout is active.

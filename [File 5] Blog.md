@@ -61,7 +61,7 @@ Before:
 import { llms, loader } from 'fumadocs-core/source';
 import { lucideIconsPluginWrapper } from './lucide-plugin-wrapper';
 import { iconifyPlugin } from './iconify-plugin';
-import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
+import { docsRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 
@@ -97,7 +97,7 @@ After:
 import { llms, loader } from 'fumadocs-core/source';
 import { lucideIconsPluginWrapper } from './lucide-plugin-wrapper';
 import { iconifyPlugin } from './iconify-plugin';
-import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
+import { docsRoute } from './shared';
 import { defineDocs, defineCollections } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { type BlogAuthor, blogPageSchema } from './blog';

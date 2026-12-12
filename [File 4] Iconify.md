@@ -229,8 +229,8 @@ Modify `<dir>/src/lib/source.ts` to use both plugins:
 **Before:**
 ```ts
 import { llms, loader } from 'fumadocs-core/source';
-import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
-import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
+import { lucideIconsPlugin } from 'fumadocs-core/source/plugins/lucide-icons';
+import { docsRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 
@@ -250,7 +250,7 @@ export const source = loader({
 import { llms, loader } from 'fumadocs-core/source';
 import { lucideIconsPluginWrapper } from './lucide-plugin-wrapper';
 import { iconifyPlugin } from './iconify-plugin';
-import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
+import { docsRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 
@@ -264,6 +264,10 @@ export const source = loader({
 
 // ... docsLlms export (unchanged) ...
 ```
+
+**Note:** This step assumes the Lucide plugin from `Docs.md` Task 1, Step 3 is already registered. The wrapper replaces that import entirely — do not keep both `lucideIconsPlugin` and `lucideIconsPluginWrapper` in the array, they share the plugin name `fumadocs:lucide-icons` and only the first one runs.
+
+**Note:** Order is load-bearing. The wrapper must come first so it leaves `source:name` strings untouched for `iconifyPlugin()` to consume. Reversing them makes the Lucide plugin see an already-converted element and Iconify see nothing.
 
 ### Step 6: Update Client Body Component (Recommended Approach)
 
@@ -478,6 +482,7 @@ If Lucide icons stop working:
 1. Ensure the `lucideIconsPluginWrapper` is listed before `iconifyPlugin` in the plugins array
 2. Verify icon names don't contain colons
 3. Check that `lucide-react` is still installed
+4. A module error on `fumadocs-core/source/lucide-icons` means the import path is from an older version — the current export is `fumadocs-core/source/plugins/lucide-icons`
 
 ### Type Errors
 

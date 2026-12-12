@@ -39,7 +39,46 @@ mv "<dir>/content/docs/index.mdx" "<dir>/content/docs/(sec-1)/index.mdx"
 mv "<dir>/content/docs/test.mdx" "<dir>/content/docs/sec-2/test.mdx"
 ```
 
-### Step 3: Create Section Meta Files
+### Step 3: Enable Lucide Icon Resolution
+
+The `"icon"` values in `meta.json` are only names. Fumadocs passes them into the page tree as strings and does not turn them into components by itself, so the tab icons in Task 2 render as text unless the Lucide plugin is registered on the loader.
+
+Install `lucide-react` and wire the plugin into the source configuration:
+
+```bash
+cd "<dir>" && pnpm add lucide-react
+```
+
+**`<dir>/src/lib/source.ts`:**
+```typescript
+import { llms, loader } from 'fumadocs-core/source';
+import { lucideIconsPlugin } from 'fumadocs-core/source/plugins/lucide-icons';
+import { docsRoute } from './shared';
+import { defineDocs } from 'fumadocs-mdx/macro';
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
+
+const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    schema: pageSchema,
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
+
+export const source = loader({
+  baseUrl: docsRoute,
+  source: docs.toFumadocsSource(),
+  plugins: [lucideIconsPlugin()],
+});
+```
+
+**Note:** The import path is `fumadocs-core/source/plugins/lucide-icons`. Snippets using `fumadocs-core/source/lucide-icons` target older versions and do not resolve.
+
+**Note:** This step fails silently if skipped — `tabs.transform` still runs, because the string is truthy, and only the icon goes missing.
+
+### Step 4: Create Section Meta Files
 
 Create `meta.json` in each section folder to define its properties.
 
@@ -67,10 +106,10 @@ Create `meta.json` in each section folder to define its properties.
 
 **Key properties:**
 - `"root": true` - Marks this as a root-level sidebar tab
-- `"icon"` - Lucide icon name (e.g., "Building", "PanelsTopLeft")
+- `"icon"` - Lucide icon name (e.g., "Building", "PanelsTopLeft"). Only renders once the plugin from Step 3 is registered.
 - `"pages"` - Array of page files in this section (without .mdx extension)
 
-### Step 4: Define Section Order
+### Step 5: Define Section Order
 
 Create `meta.json` at the docs root to define tab order:
 

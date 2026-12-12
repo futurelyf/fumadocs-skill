@@ -44,9 +44,8 @@ After running the customize command, verify that `<dir>/src/app/(home)/layout.ts
 ```tsx title="<dir>/src/app/(home)/layout.tsx"
 import { HomeLayout } from '@/layouts/home';
 import { baseOptions } from '@/lib/layout.shared';
-import type { ReactNode } from 'react';
 
-export default function Layout({ children }: { children: ReactNode }) {
+export default function Layout({ children }: LayoutProps<'/'>) {
   return <HomeLayout {...baseOptions()}>{children}</HomeLayout>;
 }
 ```
@@ -54,9 +53,8 @@ export default function Layout({ children }: { children: ReactNode }) {
 **Key points to verify:**
 1. Imports `HomeLayout` from `@/layouts/home` (ejected local version, NOT `fumadocs-ui/layouts/home`)
 2. Imports `baseOptions` from `@/lib/layout.shared`
-3. Imports `ReactNode` type from React
-4. Component accepts `children` with proper TypeScript typing: `{ children: ReactNode }`
-5. Passes `baseOptions()` to `HomeLayout` component
+3. Component accepts `children` and passes `baseOptions()` to `HomeLayout`
+4. The props type comes from Next.js typed routes (`LayoutProps<'/'>`). Older CLI versions emit `{ children: ReactNode }` with an explicit React import instead — both compile, and the generated file should not be rewritten just to match this guide.
 
 This file structure is what connects your app to the ejected components in `src/layouts/home/`, allowing you to customize the navbar, container, and overall home layout structure freely.
 
