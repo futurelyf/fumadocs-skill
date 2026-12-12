@@ -332,10 +332,10 @@ export default async function Page(props: { params: Promise<{ slug: string }> })
   if (!page || !found) notFound();
 
   const { post, newer, older } = found;
-  const MDX = page.data.body;
+  const { body: MDX, toc } = await page.data.load();
 
   return (
-    <BlogPage toc={page.data.toc}>
+    <BlogPage toc={toc}>
       <BlogHeader>
         <BlogBackLink href="/blog" />
         <BlogTitle>{post.title}</BlogTitle>
@@ -1119,7 +1119,7 @@ export async function GET() {
 ### TOC Not Appearing
 
 - Verify post MDX has headings (`##`, `###`)
-- Check `BlogPage` receives `toc={page.data.toc}` prop
+- Check `BlogPage` receives the `toc` returned by `await page.data.load()`
 - Ensure TOC components are imported from CLI-generated files
 
 ### Authors Not Resolving
