@@ -101,11 +101,25 @@ Create a shared utility for the tab transform logic so it can be used by all lay
 
 **`<dir>/src/lib/layout-utils.tsx`:**
 ```typescript
-import { source } from '@/lib/source';
 import { getSection } from '@/lib/navigation';
 import type { CSSProperties } from 'react';
 import type * as PageTree from 'fumadocs-core/page-tree';
 import type { LayoutType } from './layout-config';
+
+/**
+ * Resolve the node's content path from the serialized page tree.
+ * This transform runs on both the server and the client, so it must stay
+ * a pure function of the node.
+ */
+function nodePath(node: any): string | undefined {
+  const ref = node?.$ref;
+
+  if (typeof ref === 'string') return ref; // page node: "sec-2/index.mdx"
+  if (typeof ref?.folder === 'string') return ref.folder; // folder node: "sec-2"
+  if (typeof node?.url === 'string') return node.url.replace(/^\/docs\/?/, ''); // fallback
+
+  return undefined;
+}
 
 /**
  * Shared tab transform logic used by all layouts
@@ -113,10 +127,9 @@ import type { LayoutType } from './layout-config';
  */
 export function createTabTransform(layoutType?: LayoutType) {
   return (option: any, node: PageTree.Node) => {
-    const meta = source.getNodeMeta(node);
-    if (!meta || !node.icon) return option;
+    if (!node?.icon) return option;
 
-    const color = `var(--${getSection(meta.path)}-color, var(--color-fd-foreground))`;
+    const color = `var(--${getSection(nodePath(node))}-color, var(--color-fd-foreground))`;
 
     // Glass layout needs constrained icon size
     if (layoutType === 'glass') {
